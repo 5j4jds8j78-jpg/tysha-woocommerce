@@ -417,7 +417,7 @@ final class Checkout {
 	 * The customer's choice, resolved on the server.
 	 *
 	 * Only refs are read from the form. They must be among the search results this customer
-	 * actually received (kept in the WooCommerce session), and the warehouse must belong to the
+	 * actually received (kept per visitor in a short-lived transient), and the warehouse must belong to the
 	 * chosen city. Names come from those results, never from hidden inputs.
 	 *
 	 * Nonce: WooCommerce verifies "woocommerce-process_checkout" in WC_Checkout::process_checkout()

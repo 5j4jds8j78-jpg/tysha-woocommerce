@@ -169,7 +169,7 @@ final class OrderSync {
 			$products[] = array(
 				'sku'      => $product ? $product->get_sku() : '',
 				'name'     => $item->get_name(),
-				'price'    => round( (float) $order->get_line_total( $item, true ) / $qty, 2 ),
+				'price'    => round( (float) $order->get_line_subtotal( $item, true ) / $qty, 2 ), // before coupons: the discount goes once, in discount_amount
 				'quantity' => $qty,
 				'picture'  => $image_id ? (string) wp_get_attachment_image_url( $image_id, 'woocommerce_thumbnail' ) : '',
 			);

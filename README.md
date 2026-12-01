@@ -33,7 +33,7 @@
   - Shipping method per zone: flat rate, “free from” threshold, optional live price via `InternetDocument::getDocumentPrice`.
   - Checkout picker: accessible combobox (ARIA 1.2, keyboard navigation), debounced search, request cancellation, `wc-ajax` endpoints with nonces.
   - API client for `api.novaposhta.ua/v2.0/json/` (`Address::getCities`, `Address::getWarehouses`) with transient cache and error logging; offline sample directory in test mode.
-  - Server-side validation: only the refs are read from the form; they must be among the search results this customer received (kept in the WooCommerce session) and the warehouse must belong to the city. Names come from those results, not from hidden inputs.
+  - Server-side validation: only the refs are read from the form; they must be among the search results this customer received (kept per visitor in a short-lived transient) and the warehouse must belong to the city. Names come from those results, not from hidden inputs.
   - Search endpoints are rate-limited per visitor; a 60-second circuit breaker skips the API during an outage instead of making every keystroke wait for the timeout.
   - The choice is stored in order meta (HPOS-safe `WC_Order` API), the warehouse becomes the order's shipping address, refs are shown in the admin order screen.
   - “Simplify checkout” hides street / city / postcode only while Nova Poshta is selected; for other methods the fields are shown and validated.
