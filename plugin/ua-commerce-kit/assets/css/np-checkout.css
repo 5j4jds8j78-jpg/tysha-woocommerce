@@ -1,0 +1,109 @@
+/* Nova Poshta picker — neutral styles that inherit the theme's form look. */
+
+.uack-np {
+	margin: 0 0 1.5rem;
+	padding: 1.25rem;
+	border: 1px solid rgba(0, 0, 0, .12);
+	border-radius: 6px;
+}
+
+.uack-np[hidden] {
+	display: none;
+}
+
+.uack-np__title {
+	margin: 0 0 .5rem;
+}
+
+.uack-np__note {
+	margin: 0 0 1rem;
+	padding: .6rem .8rem;
+	font-size: .875em;
+	background: rgba(158, 74, 38, .08);
+	border-left: 3px solid #9e4a26;
+}
+
+.uack-np__combo {
+	position: relative;
+	display: block;
+}
+
+.uack-np__combo input {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.uack-np__combo input:disabled {
+	opacity: .55;
+	cursor: not-allowed;
+}
+
+.uack-np__list {
+	position: absolute;
+	z-index: 30;
+	left: 0;
+	right: 0;
+	top: calc(100% + 4px);
+	max-height: 18rem;
+	overflow-y: auto;
+	margin: 0;
+	padding: .25rem 0;
+	list-style: none;
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, .15);
+	border-radius: 6px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, .12);
+}
+
+.uack-np__list[hidden] {
+	display: none;
+}
+
+.uack-np__list li {
+	margin: 0;
+	padding: .55rem .85rem;
+	cursor: pointer;
+	line-height: 1.35;
+}
+
+.uack-np__list li small {
+	display: block;
+	opacity: .65;
+	font-size: .8em;
+}
+
+.uack-np__list li[aria-selected="true"],
+.uack-np__list li[role="option"]:hover {
+	background: #eef1ea;
+}
+
+.uack-np__list .uack-np__msg {
+	cursor: default;
+	opacity: .7;
+}
+
+/* WayForPay receipt page */
+.uack-wfp {
+	max-width: 36rem;
+	padding: 1.5rem;
+	border: 1px solid rgba(0, 0, 0, .12);
+	border-radius: 6px;
+}
+
+.uack-wfp__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin-top: 1rem;
+}
+
+.uack-wfp__sandbox {
+	margin-top: 1.5rem;
+	padding-top: 1rem;
+	border-top: 1px dashed rgba(0, 0, 0, .2);
+}
+
+.uack-wfp__sandbox form {
+	display: inline-block;
+	margin: .25rem .5rem 0 0;
+}
