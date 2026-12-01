@@ -1,0 +1,288 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UA Commerce Kit 0.1.0\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: ua-commerce-kit\n"
+
+msgid "Send to KeyCRM"
+msgstr "Надіслати в KeyCRM"
+
+msgid "KeyCRM (dry run): request body written to WooCommerce → Status → Logs (uack-keycrm)."
+msgstr "KeyCRM (тестовий прогін): тіло запиту записано в WooCommerce → Стан → Журнали (uack-keycrm)."
+
+msgid "Exported to KeyCRM, order #%d."
+msgstr "Передано в KeyCRM, замовлення #%d."
+
+msgid "KeyCRM export failed: %s"
+msgstr "Не вдалося передати в KeyCRM: %s"
+
+msgid "Nova Poshta delivery"
+msgstr "Доставка Новою Поштою"
+
+msgid "Test mode: the list comes from a built-in sample directory, not from Nova Poshta. Try \"Київ\" or \"Львів\"."
+msgstr "Тестовий режим: список береться з вбудованого демо-довідника, а не з Нової Пошти. Спробуйте «Київ» або «Львів»."
+
+msgid "City"
+msgstr "Місто"
+
+msgid "required"
+msgstr "обов’язково"
+
+msgid "Start typing the city name"
+msgstr "Почніть вводити назву міста"
+
+msgid "Warehouse or parcel locker"
+msgstr "Відділення або поштомат"
+
+msgid "Number or street"
+msgstr "Номер або вулиця"
+
+msgid "Searching…"
+msgstr "Шукаємо…"
+
+msgid "Nothing found"
+msgstr "Нічого не знайдено"
+
+msgid "Search is temporarily unavailable. Please try again."
+msgstr "Пошук тимчасово недоступний. Спробуйте ще раз."
+
+msgid "%d results available"
+msgstr "Знайдено варіантів: %d"
+
+msgid "%s region"
+msgstr "%s обл."
+
+msgid "Please choose a city for Nova Poshta delivery from the list."
+msgstr "Оберіть місто доставки Новою Поштою зі списку."
+
+msgid "Please choose a Nova Poshta warehouse or parcel locker from the list."
+msgstr "Оберіть відділення або поштомат Нової Пошти зі списку."
+
+msgid "Nova Poshta"
+msgstr "Нова Пошта"
+
+msgid "Parcel locker №%1$d: %2$s, %3$d (demo)"
+msgstr "Поштомат №%1$d: %2$s, %3$d (демо)"
+
+msgid "Warehouse №%1$d: %2$s, %3$d (demo)"
+msgstr "Відділення №%1$d: %2$s, %3$d (демо)"
+
+msgid "Nova Poshta (warehouse)"
+msgstr "Нова Пошта (відділення)"
+
+msgid "Delivery to a Nova Poshta warehouse or parcel locker. The customer searches the city and warehouse at checkout."
+msgstr "Доставка у відділення або поштомат Нової Пошти. Покупець шукає місто й відділення під час оформлення."
+
+msgid "Title"
+msgstr "Назва"
+
+msgid "Nova Poshta — warehouse or parcel locker"
+msgstr "Нова Пошта — відділення або поштомат"
+
+msgid "Flat rate, UAH"
+msgstr "Фіксована ціна, грн"
+
+msgid "Used when live price calculation is off or unavailable."
+msgstr "Використовується, коли розрахунок через API вимкнено або недоступний."
+
+msgid "Free from, UAH"
+msgstr "Безкоштовно від, грн"
+
+msgid "Order subtotal for free delivery. 0 disables it."
+msgstr "Сума замовлення для безкоштовної доставки. 0 — вимкнено."
+
+msgid "Live price"
+msgstr "Ціна з API"
+
+msgid "Calculate the price with the Nova Poshta API (needs an API key and sender city)."
+msgstr "Рахувати вартість через API Нової Пошти (потрібні ключ API та місто відправника)."
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "UA Commerce Kit requires WooCommerce to be installed and active."
+msgstr "Для роботи UA Commerce Kit потрібен активний WooCommerce."
+
+msgid "UA Commerce Kit"
+msgstr "UA Commerce Kit"
+
+msgid "API key from the Nova Poshta business account (Settings → Security). Without a key the checkout uses a small built-in sample directory."
+msgstr "Ключ API з бізнес-кабінету Нової Пошти (Налаштування → Безпека). Без ключа оформлення використовує невеликий вбудований демо-довідник."
+
+msgid "API key"
+msgstr "Ключ API"
+
+msgid "Test mode"
+msgstr "Тестовий режим"
+
+msgid "Use the built-in sample directory instead of live API calls."
+msgstr "Використовувати вбудований демо-довідник замість запитів до API."
+
+msgid "Sender city Ref"
+msgstr "Ref міста відправника"
+
+msgid "Needed only for live delivery price calculation (getDocumentPrice)."
+msgstr "Потрібен лише для розрахунку вартості через API (getDocumentPrice)."
+
+msgid "Simplify checkout"
+msgstr "Спростити оформлення"
+
+msgid "Hide street address, postcode and region fields: the Nova Poshta warehouse replaces them."
+msgstr "Приховати поля адреси, індексу та області — їх замінює відділення Нової Пошти."
+
+msgid "KeyCRM"
+msgstr "KeyCRM"
+
+msgid "Paid orders are queued with Action Scheduler and sent to KeyCRM in the background, so checkout never waits for the CRM."
+msgstr "Оплачені замовлення ставляться в чергу Action Scheduler і передаються в KeyCRM у фоні — оформлення ніколи не чекає на CRM."
+
+msgid "Send orders"
+msgstr "Передавати замовлення"
+
+msgid "Queue an export when an order becomes \"Processing\"."
+msgstr "Ставити в чергу, коли замовлення переходить у статус «Обробляється»."
+
+msgid "Source ID"
+msgstr "ID джерела"
+
+msgid "ID of the order source in KeyCRM (Settings → Sources)."
+msgstr "ID джерела замовлень у KeyCRM (Налаштування → Джерела)."
+
+msgid "Dry run"
+msgstr "Тестовий прогін"
+
+msgid "Do not call the API: write the request body to WooCommerce → Status → Logs instead."
+msgstr "Не викликати API, а записувати тіло запиту в WooCommerce → Стан → Журнали."
+
+msgid "Demo integration. WayForPay is configured in WooCommerce → Settings → Payments."
+msgstr "Демо-інтеграція. WayForPay налаштовується в WooCommerce → Налаштування → Платежі."
+
+msgid "Open WayForPay settings"
+msgstr "Відкрити налаштування WayForPay"
+
+msgid "Nova Poshta mode:"
+msgstr "Режим Нової Пошти:"
+
+msgid "test (sample directory)"
+msgstr "тестовий (демо-довідник)"
+
+msgid "live API"
+msgstr "робочий API"
+
+msgid "Check Nova Poshta connection"
+msgstr "Перевірити з’єднання з Новою Поштою"
+
+msgid "Search \"Київ\" via API"
+msgstr "Знайти «Київ» через API"
+
+msgid "You are not allowed to do this."
+msgstr "У вас немає прав на цю дію."
+
+msgid "Test mode is on: results come from the sample directory."
+msgstr "Увімкнено тестовий режим: результати беруться з демо-довідника."
+
+msgid "API error: %s"
+msgstr "Помилка API: %s"
+
+msgid "WayForPay: paid amount %1$s %2$s does not match the order total. Check manually."
+msgstr "WayForPay: сплачена сума %1$s %2$s не збігається із сумою замовлення. Перевірте вручну."
+
+msgid "WayForPay: payment approved (card %s)."
+msgstr "WayForPay: оплату підтверджено (картка %s)."
+
+msgid "WayForPay: %1$s (%2$s)."
+msgstr "WayForPay: %1$s (%2$s)."
+
+msgid "WayForPay: payment refunded."
+msgstr "WayForPay: кошти повернуто."
+
+msgid "WayForPay: payment is being processed."
+msgstr "WayForPay: платіж обробляється."
+
+msgid "WayForPay: unknown status \"%s\"."
+msgstr "WayForPay: невідомий статус «%s»."
+
+msgid "The link has expired. Please reload the page."
+msgstr "Посилання застаріло. Оновіть сторінку."
+
+msgid "The emulator is available only in test mode."
+msgstr "Емулятор доступний лише в тестовому режимі."
+
+msgid "WayForPay (demo)"
+msgstr "WayForPay (демо)"
+
+msgid "Card, Apple Pay and Google Pay via the WayForPay hosted payment page. Order status is updated by the signed server callback (serviceUrl)."
+msgstr "Картка, Apple Pay і Google Pay через платіжну сторінку WayForPay. Статус замовлення змінює підписаний серверний callback (serviceUrl)."
+
+msgid "Enable"
+msgstr "Увімкнути"
+
+msgid "Enable WayForPay"
+msgstr "Увімкнути WayForPay"
+
+msgid "Card online (WayForPay)"
+msgstr "Карткою онлайн (WayForPay)"
+
+msgid "Description"
+msgstr "Опис"
+
+msgid "Visa, Mastercard, Apple Pay, Google Pay. You will be redirected to the secure WayForPay page."
+msgstr "Visa, Mastercard, Apple Pay, Google Pay. Ви перейдете на захищену сторінку WayForPay."
+
+msgid "Use the public WayForPay test merchant and show the callback emulator"
+msgstr "Використовувати публічний тестовий мерчант WayForPay і показувати емулятор callback"
+
+msgid "No real money is charged in test mode."
+msgstr "У тестовому режимі реальні кошти не списуються."
+
+msgid "Merchant account"
+msgstr "Merchant account"
+
+msgid "Secret key"
+msgstr "Секретний ключ"
+
+msgid "Merchant domain"
+msgstr "Домен магазину"
+
+msgid "Domain registered in the WayForPay merchant account."
+msgstr "Домен, зареєстрований у кабінеті WayForPay."
+
+msgid "Payment page language"
+msgstr "Мова платіжної сторінки"
+
+msgid "Customer sent to WayForPay."
+msgstr "Покупця перенаправлено на WayForPay."
+
+msgid "The previous payment attempt was declined. You can try again."
+msgstr "Попередню спробу оплати відхилено. Можна спробувати ще раз."
+
+msgid "Your order is reserved. Press the button to pay on the secure WayForPay page."
+msgstr "Замовлення зарезервовано. Натисніть кнопку, щоб оплатити на захищеній сторінці WayForPay."
+
+msgid "Pay with WayForPay"
+msgstr "Оплатити через WayForPay"
+
+msgid "Cancel order"
+msgstr "Скасувати замовлення"
+
+msgid "Sandbox"
+msgstr "Пісочниця"
+
+msgid "emulate the signed WayForPay callback without leaving the site. It goes through the same signature check and status logic as a real callback."
+msgstr "емуляція підписаного callback від WayForPay без переходу з сайту. Проходить ту саму перевірку підпису та логіку статусів, що й справжній callback."
+
+msgid "Emulate successful payment"
+msgstr "Емулювати успішну оплату"
+
+msgid "Emulate declined payment"
+msgstr "Емулювати відмову"
+
+msgid "Connected. Found %d city."
+msgid_plural "Connected. Found %d cities."
+msgstr[0] "З’єднання є. Знайдено %d місто."
+msgstr[1] "З’єднання є. Знайдено %d міста."
+msgstr[2] "З’єднання є. Знайдено %d міст."

@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UA Commerce Kit 0.1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: ua-commerce-kit\n"
+
+msgid "Send to KeyCRM"
+msgstr ""
+
+msgid "KeyCRM (dry run): request body written to WooCommerce → Status → Logs (uack-keycrm)."
+msgstr ""
+
+msgid "Exported to KeyCRM, order #%d."
+msgstr ""
+
+msgid "KeyCRM export failed: %s"
+msgstr ""
+
+msgid "Nova Poshta delivery"
+msgstr ""
+
+msgid "Test mode: the list comes from a built-in sample directory, not from Nova Poshta. Try \"Київ\" or \"Львів\"."
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "required"
+msgstr ""
+
+msgid "Start typing the city name"
+msgstr ""
+
+msgid "Warehouse or parcel locker"
+msgstr ""
+
+msgid "Number or street"
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid "Nothing found"
+msgstr ""
+
+msgid "Search is temporarily unavailable. Please try again."
+msgstr ""
+
+msgid "%d results available"
+msgstr ""
+
+msgid "%s region"
+msgstr ""
+
+msgid "Please choose a city for Nova Poshta delivery from the list."
+msgstr ""
+
+msgid "Please choose a Nova Poshta warehouse or parcel locker from the list."
+msgstr ""
+
+msgid "Nova Poshta"
+msgstr ""
+
+msgid "Parcel locker №%1$d: %2$s, %3$d (demo)"
+msgstr ""
+
+msgid "Warehouse №%1$d: %2$s, %3$d (demo)"
+msgstr ""
+
+msgid "Nova Poshta (warehouse)"
+msgstr ""
+
+msgid "Delivery to a Nova Poshta warehouse or parcel locker. The customer searches the city and warehouse at checkout."
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Nova Poshta — warehouse or parcel locker"
+msgstr ""
+
+msgid "Flat rate, UAH"
+msgstr ""
+
+msgid "Used when live price calculation is off or unavailable."
+msgstr ""
+
+msgid "Free from, UAH"
+msgstr ""
+
+msgid "Order subtotal for free delivery. 0 disables it."
+msgstr ""
+
+msgid "Live price"
+msgstr ""
+
+msgid "Calculate the price with the Nova Poshta API (needs an API key and sender city)."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "UA Commerce Kit requires WooCommerce to be installed and active."
+msgstr ""
+
+msgid "UA Commerce Kit"
+msgstr ""
+
+msgid "API key from the Nova Poshta business account (Settings → Security). Without a key the checkout uses a small built-in sample directory."
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "Test mode"
+msgstr ""
+
+msgid "Use the built-in sample directory instead of live API calls."
+msgstr ""
+
+msgid "Sender city Ref"
+msgstr ""
+
+msgid "Needed only for live delivery price calculation (getDocumentPrice)."
+msgstr ""
+
+msgid "Simplify checkout"
+msgstr ""
+
+msgid "Hide street address, postcode and region fields: the Nova Poshta warehouse replaces them."
+msgstr ""
+
+msgid "KeyCRM"
+msgstr ""
+
+msgid "Paid orders are queued with Action Scheduler and sent to KeyCRM in the background, so checkout never waits for the CRM."
+msgstr ""
+
+msgid "Send orders"
+msgstr ""
+
+msgid "Queue an export when an order becomes \"Processing\"."
+msgstr ""
+
+msgid "Source ID"
+msgstr ""
+
+msgid "ID of the order source in KeyCRM (Settings → Sources)."
+msgstr ""
+
+msgid "Dry run"
+msgstr ""
+
+msgid "Do not call the API: write the request body to WooCommerce → Status → Logs instead."
+msgstr ""
+
+msgid "Demo integration. WayForPay is configured in WooCommerce → Settings → Payments."
+msgstr ""
+
+msgid "Open WayForPay settings"
+msgstr ""
+
+msgid "Nova Poshta mode:"
+msgstr ""
+
+msgid "test (sample directory)"
+msgstr ""
+
+msgid "live API"
+msgstr ""
+
+msgid "Check Nova Poshta connection"
+msgstr ""
+
+msgid "Search \"Київ\" via API"
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+msgid "Test mode is on: results come from the sample directory."
+msgstr ""
+
+msgid "API error: %s"
+msgstr ""
+
+msgid "WayForPay: paid amount %1$s %2$s does not match the order total. Check manually."
+msgstr ""
+
+msgid "WayForPay: payment approved (card %s)."
+msgstr ""
+
+msgid "WayForPay: %1$s (%2$s)."
+msgstr ""
+
+msgid "WayForPay: payment refunded."
+msgstr ""
+
+msgid "WayForPay: payment is being processed."
+msgstr ""
+
+msgid "WayForPay: unknown status \"%s\"."
+msgstr ""
+
+msgid "The link has expired. Please reload the page."
+msgstr ""
+
+msgid "The emulator is available only in test mode."
+msgstr ""
+
+msgid "WayForPay (demo)"
+msgstr ""
+
+msgid "Card, Apple Pay and Google Pay via the WayForPay hosted payment page. Order status is updated by the signed server callback (serviceUrl)."
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid "Enable WayForPay"
+msgstr ""
+
+msgid "Card online (WayForPay)"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Visa, Mastercard, Apple Pay, Google Pay. You will be redirected to the secure WayForPay page."
+msgstr ""
+
+msgid "Use the public WayForPay test merchant and show the callback emulator"
+msgstr ""
+
+msgid "No real money is charged in test mode."
+msgstr ""
+
+msgid "Merchant account"
+msgstr ""
+
+msgid "Secret key"
+msgstr ""
+
+msgid "Merchant domain"
+msgstr ""
+
+msgid "Domain registered in the WayForPay merchant account."
+msgstr ""
+
+msgid "Payment page language"
+msgstr ""
+
+msgid "Customer sent to WayForPay."
+msgstr ""
+
+msgid "The previous payment attempt was declined. You can try again."
+msgstr ""
+
+msgid "Your order is reserved. Press the button to pay on the secure WayForPay page."
+msgstr ""
+
+msgid "Pay with WayForPay"
+msgstr ""
+
+msgid "Cancel order"
+msgstr ""
+
+msgid "Sandbox"
+msgstr ""
+
+msgid "emulate the signed WayForPay callback without leaving the site. It goes through the same signature check and status logic as a real callback."
+msgstr ""
+
+msgid "Emulate successful payment"
+msgstr ""
+
+msgid "Emulate declined payment"
+msgstr ""
+
+msgid "Connected. Found %d city."
+msgid_plural "Connected. Found %d cities."
+msgstr[0] ""
+msgstr[1] ""

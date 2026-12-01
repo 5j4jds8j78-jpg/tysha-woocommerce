@@ -1,0 +1,20 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tysha 0.1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: tysha\n"
+
+msgid "Brewing guide"
+msgstr ""
+
+msgid "Chips"
+msgstr ""
+
+msgid "Ghost"
+msgstr ""
+
+msgid "Numbered index"
+msgstr ""
+
+msgid "Tysha"
+msgstr ""
