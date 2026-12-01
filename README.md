@@ -117,4 +117,4 @@ For a fork, regenerate the public blueprint: `python3 tools/build.py --base-url 
 ## Credits and license
 
 Photos: CC0 (rawpixel, StockSnap), fonts: SIL OFL — see [CREDITS.txt](CREDITS.txt).
-Code: GPL-2.0-or-later. Author: Eduard Tsapenko.
+Code: GPL-2.0-or-later. Author: Eduard Tsapenko — built with an AI-assisted workflow (Claude), reviewed and tested.
