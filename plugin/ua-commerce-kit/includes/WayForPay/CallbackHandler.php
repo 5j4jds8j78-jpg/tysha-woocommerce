@@ -19,9 +19,6 @@ final class CallbackHandler {
 
 	const EMULATOR = 'uack_wfp_emulate';
 
-	/**
-	 * Hooks.
-	 */
 	public static function init() {
 		add_action( 'woocommerce_api_' . Gateway::ID, array( __CLASS__, 'handle_request' ) );
 		// Front-end wc-api endpoint (not admin-post): the WooCommerce session is loaded there,
@@ -40,19 +37,13 @@ final class CallbackHandler {
 	}
 
 	/**
-	 * HTTP entry point. WayForPay sends JSON in the request body.
+	 * HTTP entry point. WayForPay POSTs a JSON body.
 	 */
 	public static function handle_request() {
-		$raw  = file_get_contents( 'php://input' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- raw request body.
-		$data = json_decode( (string) $raw, true );
-
-		// Some integrations receive the JSON as the only key of a form-encoded body.
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- server-to-server callback, authenticated by HMAC signature below.
-		if ( ! is_array( $data ) && ! empty( $_POST ) && 1 === count( $_POST ) ) {
-			$data = json_decode( (string) wp_unslash( key( $_POST ) ), true ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		}
-
+		$raw     = file_get_contents( 'php://input' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- raw request body.
+		$data    = json_decode( (string) $raw, true );
 		$gateway = self::gateway();
+
 		if ( ! is_array( $data ) || ! $gateway ) {
 			wp_send_json( array( 'error' => 'bad request' ), 400 );
 		}
@@ -78,42 +69,36 @@ final class CallbackHandler {
 
 		if ( ! Signature::equals( Signature::for_callback( $data, $credentials['secret'] ), $given_sig ) ) {
 			$logger->warning( 'Rejected callback with invalid signature for ' . $reference, $context );
-			return array(
-				'code' => 403,
-				'body' => array( 'error' => 'invalid signature' ),
-			);
+			return self::error( 403, 'invalid signature' );
 		}
 
 		if ( ( $data['merchantAccount'] ?? '' ) !== $credentials['account'] ) {
-			return array(
-				'code' => 400,
-				'body' => array( 'error' => 'unknown merchant' ),
-			);
+			return self::error( 400, 'unknown merchant' );
 		}
 
-		$order_id = (int) strtok( $reference, '_' );
+		$order_id = References::order_id( $reference );
 		$order    = $order_id ? wc_get_order( $order_id ) : false;
+		$issued   = $order ? (array) $order->get_meta( '_uack_wfp_refs' ) : array();
 
-		if ( ! $order || $order->get_payment_method() !== Gateway::ID || $order->get_meta( '_uack_wfp_reference' ) !== $reference ) {
+		if ( ! $order || $order->get_payment_method() !== Gateway::ID || ! References::is_issued( $reference, $order_id, $issued ) ) {
 			$logger->warning( 'Callback for unknown order reference ' . $reference, $context );
-			return array(
-				'code' => 404,
-				'body' => array( 'error' => 'order not found' ),
-			);
+			return self::error( 404, 'order not found' );
 		}
 
-		$amount_ok   = abs( (float) ( $data['amount'] ?? 0 ) - (float) $order->get_total() ) < 0.01;
-		$currency_ok = ( $data['currency'] ?? '' ) === $order->get_currency();
-		$status      = sanitize_text_field( (string) ( $data['transactionStatus'] ?? '' ) );
+		$amount    = (float) ( $data['amount'] ?? 0 );
+		$amount_ok = abs( $amount - (float) $order->get_total() ) < 0.01 && ( $data['currency'] ?? '' ) === $order->get_currency();
+		$status    = sanitize_text_field( (string) ( $data['transactionStatus'] ?? '' ) );
 
-		if ( 'Approved' === $status && ( ! $amount_ok || ! $currency_ok ) ) {
-			$order->update_status(
-				'on-hold',
-				/* translators: 1: paid amount, 2: currency */
-				sprintf( __( 'WayForPay: paid amount %1$s %2$s does not match the order total. Check manually.', 'ua-commerce-kit' ), (string) ( $data['amount'] ?? '' ), (string) ( $data['currency'] ?? '' ) )
-			);
+		if ( 'Approved' === $status && ! $amount_ok ) {
+			if ( ! $order->is_paid() && ! $order->has_status( 'on-hold' ) ) {
+				$order->update_status(
+					'on-hold',
+					/* translators: 1: paid amount, 2: currency */
+					sprintf( __( 'WayForPay: paid amount %1$s %2$s does not match the order total. Check manually.', 'ua-commerce-kit' ), (string) ( $data['amount'] ?? '' ), (string) ( $data['currency'] ?? '' ) )
+				);
+			}
 		} else {
-			self::apply_status( $order, $status, $data );
+			self::apply_status( $order, $status, $data, $reference, $amount_ok );
 		}
 
 		$order->update_meta_data( '_uack_wfp_status', $status );
@@ -132,13 +117,29 @@ final class CallbackHandler {
 	}
 
 	/**
+	 * Error response.
+	 *
+	 * @param int    $code    HTTP status.
+	 * @param string $message Message.
+	 * @return array{code:int,body:array}
+	 */
+	private static function error( $code, $message ) {
+		return array(
+			'code' => $code,
+			'body' => array( 'error' => $message ),
+		);
+	}
+
+	/**
 	 * Map WayForPay transactionStatus to a WooCommerce order status. Safe to call repeatedly.
 	 *
-	 * @param \WC_Order $order  Order.
-	 * @param string    $status transactionStatus.
-	 * @param array     $data   Payload.
+	 * @param \WC_Order $order     Order.
+	 * @param string    $status    transactionStatus.
+	 * @param array     $data      Payload.
+	 * @param string    $reference Reference of this attempt.
+	 * @param bool      $full      The callback amount equals the order total.
 	 */
-	private static function apply_status( \WC_Order $order, $status, array $data ) {
+	private static function apply_status( \WC_Order $order, $status, array $data, $reference, $full ) {
 		$card = isset( $data['cardPan'] ) ? sanitize_text_field( (string) $data['cardPan'] ) : '';
 
 		switch ( $status ) {
@@ -154,6 +155,8 @@ final class CallbackHandler {
 
 			case 'Declined':
 			case 'Expired':
+				// The next visit to the pay page gets a fresh reference.
+				$order->update_meta_data( '_uack_wfp_failed_ref', $reference );
 				if ( ! $order->is_paid() ) {
 					$order->update_status(
 						'failed',
@@ -165,7 +168,10 @@ final class CallbackHandler {
 
 			case 'Refunded':
 			case 'Voided':
-				if ( ! $order->has_status( 'refunded' ) ) {
+				if ( ! $full ) {
+					/* translators: 1: amount, 2: currency */
+					$order->add_order_note( sprintf( __( 'WayForPay: partial refund of %1$s %2$s. Create the refund in WooCommerce manually.', 'ua-commerce-kit' ), (string) ( $data['amount'] ?? '' ), (string) ( $data['currency'] ?? '' ) ) );
+				} elseif ( ! $order->has_status( 'refunded' ) ) {
 					$order->update_status( 'refunded', __( 'WayForPay: payment refunded.', 'ua-commerce-kit' ) );
 				}
 				break;

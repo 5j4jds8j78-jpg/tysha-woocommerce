@@ -32,9 +32,6 @@ class Gateway extends \WC_Payment_Gateway {
 	const TEST_MERCHANT = 'test_merch_n1';
 	const TEST_SECRET   = 'flk3409refn54t54t*FNJRET';
 
-	/**
-	 * Constructor.
-	 */
 	public function __construct() {
 		$this->id                 = self::ID;
 		$this->has_fields         = false;
@@ -182,10 +179,7 @@ class Gateway extends \WC_Payment_Gateway {
 	public function build_request( \WC_Order $order ) {
 		$credentials = $this->credentials();
 
-		// A new reference per attempt: WayForPay rejects re-used references.
-		$reference = $order->get_id() . '_' . time();
-		$order->update_meta_data( '_uack_wfp_reference', $reference );
-		$order->save();
+		$reference = self::reference_for( $order );
 
 		$names  = array();
 		$counts = array();
@@ -196,6 +190,11 @@ class Gateway extends \WC_Payment_Gateway {
 			$names[]  = wp_strip_all_tags( $item->get_name() );
 			$counts[] = (string) $qty;
 			$prices[] = self::money( (float) $order->get_line_total( $item, true ) / $qty );
+		}
+		foreach ( $order->get_fees() as $fee ) {
+			$names[]  = wp_strip_all_tags( $fee->get_name() );
+			$counts[] = '1';
+			$prices[] = self::money( (float) $fee->get_total() + (float) $fee->get_total_tax() );
 		}
 		if ( (float) $order->get_shipping_total() > 0 ) {
 			$names[]  = wp_strip_all_tags( $order->get_shipping_method() );
@@ -227,6 +226,27 @@ class Gateway extends \WC_Payment_Gateway {
 		$fields['merchantSignature'] = Signature::for_purchase( $fields, $credentials['secret'] );
 
 		return $fields;
+	}
+
+	/**
+	 * Reference for this payment attempt (stable across reloads, new only after a decline).
+	 *
+	 * @param \WC_Order $order Order.
+	 * @return string
+	 */
+	public static function reference_for( \WC_Order $order ) {
+		$issued = array_values( array_filter( (array) $order->get_meta( '_uack_wfp_refs' ), 'is_string' ) );
+		$failed = (string) $order->get_meta( '_uack_wfp_failed_ref' );
+		$last   = end( $issued );
+
+		list( $reference, $updated ) = References::for_attempt( $order->get_id(), $issued, '' !== $failed && $failed === $last, time() );
+
+		if ( $updated !== $issued ) {
+			$order->update_meta_data( '_uack_wfp_refs', $updated );
+			$order->update_meta_data( '_uack_wfp_reference', $reference );
+			$order->save();
+		}
+		return $reference;
 	}
 
 	/**
