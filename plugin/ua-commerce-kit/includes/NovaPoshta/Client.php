@@ -21,7 +21,8 @@ class Client {
 
 	const ENDPOINT     = 'https://api.novaposhta.ua/v2.0/json/';
 	const CACHE_PREFIX = 'uack_np_';
-	const CACHE_INDEX  = 'uack_np_cache_keys';
+	const OUTAGE_KEY   = 'uack_np_outage';
+	const OUTAGE_TTL   = 60;
 
 	/**
 	 * API key.
@@ -45,8 +46,6 @@ class Client {
 	private $last_error = '';
 
 	/**
-	 * Constructor.
-	 *
 	 * @param string $api_key   Nova Poshta API key.
 	 * @param bool   $test_mode Use the local sample directory.
 	 */
@@ -219,6 +218,14 @@ class Client {
 			return $cached;
 		}
 
+		// Circuit breaker: after a failure, skip the API for a minute instead of making
+		// every keystroke wait for the 8-second timeout.
+		$outage = get_transient( self::OUTAGE_KEY );
+		if ( false !== $outage ) {
+			$this->last_error = (string) $outage;
+			return array();
+		}
+
 		$response = wp_remote_post(
 			self::ENDPOINT,
 			array(
@@ -236,25 +243,24 @@ class Client {
 		);
 
 		if ( is_wp_error( $response ) ) {
-			return $this->fail( $response->get_error_message(), $method );
+			return $this->fail( $response->get_error_message(), $method, true );
 		}
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( 200 !== $code || ! is_array( $body ) ) {
-			return $this->fail( 'HTTP ' . $code, $method );
+			return $this->fail( 'HTTP ' . $code, $method, $code >= 500 || 0 === $code );
 		}
 
 		if ( empty( $body['success'] ) ) {
+			// API-level errors (bad key, bad ref) are not outages: no breaker, but log them.
 			$errors = isset( $body['errors'] ) ? implode( '; ', array_map( 'strval', (array) $body['errors'] ) ) : 'unknown error';
-			return $this->fail( $errors, $method );
+			return $this->fail( $errors, $method, false );
 		}
 
 		$data = isset( $body['data'] ) && is_array( $body['data'] ) ? $body['data'] : array();
-
 		set_transient( $cache_key, $data, $ttl );
-		self::remember_cache_key( $cache_key );
 
 		return $data;
 	}
@@ -264,10 +270,14 @@ class Client {
 	 *
 	 * @param string $message Error text.
 	 * @param string $method  API method for context.
+	 * @param bool   $outage  Network / 5xx error: open the circuit breaker.
 	 * @return array Always an empty array.
 	 */
-	private function fail( $message, $method ) {
+	private function fail( $message, $method, $outage ) {
 		$this->last_error = (string) $message;
+		if ( $outage ) {
+			set_transient( self::OUTAGE_KEY, $this->last_error, self::OUTAGE_TTL );
+		}
 		if ( function_exists( 'wc_get_logger' ) ) {
 			wc_get_logger()->warning( $method . ': ' . $message, array( 'source' => 'uack-novaposhta' ) );
 		}
@@ -275,28 +285,15 @@ class Client {
 	}
 
 	/**
-	 * Keep a list of cache keys so they can be removed on deactivation / uninstall.
-	 *
-	 * @param string $key Transient name.
-	 */
-	private static function remember_cache_key( $key ) {
-		$keys = get_option( self::CACHE_INDEX, array() );
-		$keys = is_array( $keys ) ? $keys : array();
-		if ( ! in_array( $key, $keys, true ) ) {
-			$keys[] = $key;
-			// Cap the index; old transients expire on their own anyway.
-			update_option( self::CACHE_INDEX, array_slice( $keys, -500 ), false );
-		}
-	}
-
-	/**
-	 * Delete all cached API responses.
+	 * Delete all cached API responses (transients with our prefix).
 	 */
 	public static function flush_cache() {
-		$keys = get_option( self::CACHE_INDEX, array() );
-		foreach ( is_array( $keys ) ? $keys : array() as $key ) {
-			delete_transient( $key );
+		global $wpdb;
+		$like = $wpdb->esc_like( '_transient_' . self::CACHE_PREFIX ) . '%';
+		$keys = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $keys as $option_name ) {
+			delete_transient( substr( $option_name, strlen( '_transient_' ) ) );
 		}
-		delete_option( self::CACHE_INDEX );
+		delete_option( 'uack_np_cache_keys' ); // Index used by 0.1.0.
 	}
 }

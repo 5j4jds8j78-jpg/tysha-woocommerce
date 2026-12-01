@@ -22,8 +22,6 @@ class ShippingMethod extends \WC_Shipping_Method {
 	const ID = 'uack_nova_poshta';
 
 	/**
-	 * Constructor.
-	 *
 	 * @param int $instance_id Shipping zone instance id.
 	 */
 	public function __construct( $instance_id = 0 ) {

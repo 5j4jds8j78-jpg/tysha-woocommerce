@@ -36,7 +36,12 @@
 	}
 
 	function toggle() {
-		root.hidden = ! chosenIsNovaPoshta();
+		const isNovaPoshta = chosenIsNovaPoshta();
+		root.hidden = ! isNovaPoshta;
+		// Street / city / postcode rows are replaced by the warehouse (see "Simplify checkout").
+		document.querySelectorAll( '.uack-address-field' ).forEach( ( row ) => {
+			row.hidden = isNovaPoshta;
+		} );
 	}
 
 	/**

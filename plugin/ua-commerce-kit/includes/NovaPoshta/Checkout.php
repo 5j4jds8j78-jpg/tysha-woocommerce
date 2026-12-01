@@ -26,6 +26,16 @@ final class Checkout {
 	const NONCE        = 'uack_np_search';
 	const SESSION_CITY = 'uack_np_city_ref';
 
+	/** Transient prefixes for search results shown to a visitor (ref => name). */
+	const SEEN_CITIES     = 'uack_np_seen_cities';
+	const SEEN_WAREHOUSES = 'uack_np_seen_warehouses';
+
+	/** Search requests allowed per visitor per minute. */
+	const RATE_LIMIT = 60;
+
+	/** Billing fields that the warehouse replaces when Nova Poshta is chosen. */
+	const ADDRESS_FIELDS = array( 'billing_address_1', 'billing_address_2', 'billing_city', 'billing_postcode', 'billing_state' );
+
 	/**
 	 * Posted field names → order meta keys.
 	 */
@@ -36,9 +46,6 @@ final class Checkout {
 		'uack_np_warehouse_name' => '_uack_np_warehouse_name',
 	);
 
-	/**
-	 * Hooks.
-	 */
 	public static function init() {
 		add_action( 'woocommerce_before_order_notes', array( __CLASS__, 'render_picker' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
@@ -140,28 +147,103 @@ final class Checkout {
 	 * wc-ajax: city search.
 	 */
 	public static function ajax_cities() {
-		check_ajax_referer( self::NONCE, 'nonce' );
+		self::guard_search_request();
 
-		$query = isset( $_GET['q'] ) ? sanitize_text_field( wp_unslash( $_GET['q'] ) ) : '';
-		$query = mb_substr( $query, 0, 60 );
+		$query = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 60 ) : '';
+		if ( mb_strlen( $query ) < 2 ) {
+			wp_send_json_success( array() );
+		}
 
-		wp_send_json_success( Client::from_settings()->search_cities( $query, 20 ) );
+		$cities = Client::from_settings()->search_cities( $query, 20 );
+		self::remember_seen( self::SEEN_CITIES, wp_list_pluck( $cities, 'name', 'ref' ), 200 );
+
+		wp_send_json_success( $cities );
 	}
 
 	/**
 	 * wc-ajax: warehouses of a city.
 	 */
 	public static function ajax_warehouses() {
-		check_ajax_referer( self::NONCE, 'nonce' );
+		self::guard_search_request();
 
 		$city  = isset( $_GET['city'] ) ? self::clean_ref( sanitize_text_field( wp_unslash( $_GET['city'] ) ) ) : '';
 		$query = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 60 ) : '';
 
-		if ( '' === $city ) {
-			wp_send_json_error( array( 'message' => 'city is required' ), 400 );
+		if ( '' === $city || ! array_key_exists( $city, self::seen( self::SEEN_CITIES ) ) ) {
+			wp_send_json_error( array( 'message' => 'unknown city' ), 400 );
 		}
 
-		wp_send_json_success( Client::from_settings()->get_warehouses( $city, $query, 50 ) );
+		$warehouses = Client::from_settings()->get_warehouses( $city, $query, 50 );
+		$seen       = array();
+		foreach ( $warehouses as $warehouse ) {
+			$seen[ $warehouse['ref'] ] = array( $warehouse['name'], $city );
+		}
+		self::remember_seen( self::SEEN_WAREHOUSES, $seen, 500 );
+
+		wp_send_json_success( $warehouses );
+	}
+
+	/**
+	 * Nonce + simple per-visitor rate limit for the public search endpoints.
+	 */
+	private static function guard_search_request() {
+		check_ajax_referer( self::NONCE, 'nonce' );
+
+		if ( WC()->session && ! WC()->session->has_session() ) {
+			WC()->session->set_customer_session_cookie( true );
+		}
+
+		$visitor = self::visitor_id();
+		if ( '' === $visitor ) {
+			$visitor = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'anon';
+		}
+		$key   = 'uack_np_rl_' . md5( $visitor );
+		$count = (int) get_transient( $key );
+		if ( $count >= self::RATE_LIMIT ) {
+			wp_send_json_error( array( 'message' => 'too many requests' ), 429 );
+		}
+		set_transient( $key, $count + 1, MINUTE_IN_SECONDS );
+	}
+
+	/**
+	 * Search results shown to this customer.
+	 *
+	 * Stored in a per-visitor transient, not in the WooCommerce session: the session is saved
+	 * as a whole at the end of each request, so the parallel "update_order_review" request
+	 * would overwrite results saved by a search request that finished in the meantime.
+	 *
+	 * @param string $key SEEN_CITIES or SEEN_WAREHOUSES.
+	 * @return array
+	 */
+	private static function seen( $key ) {
+		$visitor = self::visitor_id();
+		$value   = '' === $visitor ? false : get_transient( $key . '_' . md5( $visitor ) );
+		return is_array( $value ) ? $value : array();
+	}
+
+	/**
+	 * Add search results for this visitor (capped).
+	 *
+	 * @param string $key   SEEN_CITIES or SEEN_WAREHOUSES.
+	 * @param array  $items ref => data.
+	 * @param int    $cap   Max entries kept.
+	 */
+	private static function remember_seen( $key, array $items, $cap ) {
+		$visitor = self::visitor_id();
+		if ( '' === $visitor || ! $items ) {
+			return;
+		}
+		$all = array_merge( self::seen( $key ), $items );
+		set_transient( $key . '_' . md5( $visitor ), array_slice( $all, -$cap, null, true ), 2 * HOUR_IN_SECONDS );
+	}
+
+	/**
+	 * WooCommerce customer id of the current visitor (guests included).
+	 *
+	 * @return string
+	 */
+	private static function visitor_id() {
+		return ( function_exists( 'WC' ) && WC()->session ) ? (string) WC()->session->get_customer_id() : '';
 	}
 
 	/**
@@ -206,15 +288,24 @@ final class Checkout {
 	 */
 	public static function validate( $data, $errors ) {
 		if ( ! self::is_chosen( $data ) ) {
+			// Another method (courier, pickup…): the address fields are optional in the form
+			// definition, so require them here when simplification is on.
+			if ( Settings::enabled( 'simplify_checkout' ) && self::needs_address( $data ) ) {
+				foreach ( array( 'billing_address_1', 'billing_city' ) as $field ) {
+					if ( empty( $data[ $field ] ) ) {
+						/* translators: %s: field label */
+						$errors->add( $field . '_required', sprintf( __( '%s is a required field.', 'ua-commerce-kit' ), self::field_label( $field ) ) );
+					}
+				}
+			}
 			return;
 		}
 
-		$values = self::posted_values();
+		$choice = self::resolved_choice();
 
-		if ( '' === $values['uack_np_city_ref'] ) {
+		if ( '' === $choice['city_ref'] ) {
 			$errors->add( 'uack_np_city', __( 'Please choose a city for Nova Poshta delivery from the list.', 'ua-commerce-kit' ) );
-		}
-		if ( '' === $values['uack_np_warehouse_ref'] ) {
+		} elseif ( '' === $choice['warehouse_ref'] ) {
 			$errors->add( 'uack_np_warehouse', __( 'Please choose a Nova Poshta warehouse or parcel locker from the list.', 'ua-commerce-kit' ) );
 		}
 	}
@@ -230,14 +321,15 @@ final class Checkout {
 			return;
 		}
 
-		$values = self::posted_values();
-		foreach ( self::FIELDS as $field => $meta_key ) {
-			$order->update_meta_data( $meta_key, $values[ $field ] );
-		}
+		$choice = self::resolved_choice();
+		$order->update_meta_data( '_uack_np_city_ref', $choice['city_ref'] );
+		$order->update_meta_data( '_uack_np_city_name', $choice['city_name'] );
+		$order->update_meta_data( '_uack_np_warehouse_ref', $choice['warehouse_ref'] );
+		$order->update_meta_data( '_uack_np_warehouse_name', $choice['warehouse_name'] );
 
 		$order->set_shipping_country( 'UA' );
-		$order->set_shipping_city( $values['uack_np_city_name'] );
-		$order->set_shipping_address_1( $values['uack_np_warehouse_name'] );
+		$order->set_shipping_city( $choice['city_name'] );
+		$order->set_shipping_address_1( $choice['warehouse_name'] );
 		$order->set_shipping_address_2( '' );
 		$order->set_shipping_postcode( '' );
 		$order->set_shipping_state( '' );
@@ -259,8 +351,15 @@ final class Checkout {
 			return $fields;
 		}
 
-		foreach ( array( 'billing_company', 'billing_address_1', 'billing_address_2', 'billing_city', 'billing_postcode', 'billing_state' ) as $key ) {
-			unset( $fields['billing'][ $key ] );
+		unset( $fields['billing']['billing_company'] );
+
+		// Not removed: a courier method may still need them. They become optional here,
+		// are hidden by JS while Nova Poshta is selected and validated in validate() otherwise.
+		foreach ( self::ADDRESS_FIELDS as $key ) {
+			if ( isset( $fields['billing'][ $key ] ) ) {
+				$fields['billing'][ $key ]['required'] = false;
+				$fields['billing'][ $key ]['class'][]  = 'uack-address-field';
+			}
 		}
 
 		// A store that sells only to Ukraine does not need a country selector.
@@ -315,21 +414,69 @@ final class Checkout {
 	}
 
 	/**
-	 * Sanitized picker values from the checkout POST.
+	 * The customer's choice, resolved on the server.
+	 *
+	 * Only refs are read from the form. They must be among the search results this customer
+	 * actually received (kept in the WooCommerce session), and the warehouse must belong to the
+	 * chosen city. Names come from those results, never from hidden inputs.
 	 *
 	 * Nonce: WooCommerce verifies "woocommerce-process_checkout" in WC_Checkout::process_checkout()
 	 * before the validation / create_order hooks run.
 	 *
-	 * @return array<string,string>
+	 * @return array{city_ref:string,city_name:string,warehouse_ref:string,warehouse_name:string}
 	 */
-	private static function posted_values() {
-		$values = array();
-		foreach ( array_keys( self::FIELDS ) as $field ) {
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified by WooCommerce, see above.
-			$raw              = isset( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : '';
-			$values[ $field ] = false !== strpos( $field, '_ref' ) ? self::clean_ref( $raw ) : mb_substr( $raw, 0, 200 );
+	private static function resolved_choice() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified by WooCommerce, see above.
+		$city_ref = isset( $_POST['uack_np_city_ref'] ) ? self::clean_ref( sanitize_text_field( wp_unslash( $_POST['uack_np_city_ref'] ) ) ) : '';
+		$wh_ref   = isset( $_POST['uack_np_warehouse_ref'] ) ? self::clean_ref( sanitize_text_field( wp_unslash( $_POST['uack_np_warehouse_ref'] ) ) ) : '';
+		// phpcs:enable
+
+		$cities     = self::seen( self::SEEN_CITIES );
+		$warehouses = self::seen( self::SEEN_WAREHOUSES );
+		$choice     = array(
+			'city_ref'       => '',
+			'city_name'      => '',
+			'warehouse_ref'  => '',
+			'warehouse_name' => '',
+		);
+
+		if ( '' === $city_ref || ! isset( $cities[ $city_ref ] ) ) {
+			return $choice;
 		}
-		return $values;
+		$choice['city_ref']  = $city_ref;
+		$choice['city_name'] = (string) $cities[ $city_ref ];
+
+		if ( '' !== $wh_ref && isset( $warehouses[ $wh_ref ] ) && $warehouses[ $wh_ref ][1] === $city_ref ) {
+			$choice['warehouse_ref']  = $wh_ref;
+			$choice['warehouse_name'] = (string) $warehouses[ $wh_ref ][0];
+		}
+		return $choice;
+	}
+
+	/**
+	 * Does the chosen method ship to an address (i.e. it is not local pickup)?
+	 *
+	 * @param array $data Posted checkout data.
+	 * @return bool
+	 */
+	private static function needs_address( $data ) {
+		foreach ( (array) ( $data['shipping_method'] ?? array() ) as $method ) {
+			if ( 0 !== strpos( (string) $method, 'local_pickup' ) && 0 !== strpos( (string) $method, 'pickup_location' ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Checkout field label for error messages.
+	 *
+	 * @param string $key Field key.
+	 * @return string
+	 */
+	private static function field_label( $key ) {
+		$fields = WC()->checkout() ? WC()->checkout()->get_checkout_fields( 'billing' ) : array();
+		return isset( $fields[ $key ]['label'] ) ? wp_strip_all_tags( $fields[ $key ]['label'] ) : $key;
 	}
 
 	/**

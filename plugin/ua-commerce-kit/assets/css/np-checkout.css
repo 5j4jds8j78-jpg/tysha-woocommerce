@@ -7,8 +7,9 @@
 	border-radius: 6px;
 }
 
+.uack-address-field[hidden],
 .uack-np[hidden] {
-	display: none;
+	display: none !important;
 }
 
 .uack-np__title {
