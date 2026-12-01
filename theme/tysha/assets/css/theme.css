@@ -1,0 +1,948 @@
+/* Tysha — front-end and editor styles that theme.json cannot express. */
+
+:root {
+	--tysha-radius: var(--wp--custom--radius, 4px);
+	--tysha-line: var(--wp--preset--color--line);
+	--tysha-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+img {
+	height: auto;
+}
+
+/* ---------- Shared bits ---------- */
+
+.tysha-eyebrow,
+.tysha-eyebrow a {
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--clay);
+	text-decoration: none;
+	margin-bottom: 0.75rem;
+}
+
+.has-leaf-background-color .tysha-eyebrow,
+.has-ink-background-color .tysha-eyebrow {
+	color: #e7b48f;
+}
+
+.tysha-lead {
+	color: var(--wp--preset--color--ink-soft);
+	max-width: 34rem;
+	line-height: 1.5;
+}
+
+.tysha-more a {
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 1px solid currentColor;
+	padding-bottom: 2px;
+}
+
+.wp-block-image img {
+	border-radius: var(--tysha-radius);
+}
+
+.wp-block-button.is-style-tysha-ghost .wp-block-button__link {
+	background: transparent;
+	color: var(--wp--preset--color--ink);
+	box-shadow: inset 0 0 0 1px var(--wp--preset--color--ink);
+}
+
+.wp-block-button.is-style-tysha-ghost .wp-block-button__link:hover {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+}
+
+.wp-element-button,
+.wp-block-button__link {
+	transition: background-color .2s var(--tysha-ease), color .2s var(--tysha-ease);
+}
+
+/* ---------- Header ---------- */
+
+.tysha-site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	border-bottom: 1px solid var(--tysha-line);
+}
+
+.admin-bar .tysha-site-header {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.tysha-header .wp-block-site-title {
+	line-height: 1;
+}
+
+.tysha-brand__tag {
+	font-size: 0.6875rem;
+	line-height: 1.15;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--ink-soft);
+	margin: 0;
+	padding-left: 0.65rem;
+	border-left: 1px solid var(--tysha-line);
+}
+
+.tysha-nav .wp-block-navigation-item__content {
+	text-decoration: none;
+	padding: 0.35rem 0;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-size: 0 1px;
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	transition: background-size .25s var(--tysha-ease);
+}
+
+.tysha-nav .wp-block-navigation-item__content:hover,
+.tysha-nav .current-menu-item > .wp-block-navigation-item__content {
+	background-size: 100% 1px;
+}
+
+.tysha-nav a {
+	color: var(--wp--preset--color--ink);
+}
+
+.tysha-header__actions .wc-block-mini-cart__button,
+.tysha-header__actions .wc-block-customer-account a {
+	padding: 0.5rem;
+	color: var(--wp--preset--color--ink);
+}
+
+.wc-block-mini-cart__badge {
+	background: var(--wp--preset--color--clay) !important;
+	color: #fff !important;
+}
+
+@media (max-width: 781px) {
+	.tysha-brand__tag {
+		display: none;
+	}
+
+	.tysha-header__row {
+		gap: 0.5rem;
+	}
+}
+
+@media (max-width: 599px) {
+	/* Hamburger after the cart on phones (navigation collapses below 600px). */
+	.tysha-nav {
+		order: 3;
+	}
+
+	.tysha-header__actions {
+		margin-left: auto;
+	}
+}
+
+/* ---------- Hero ---------- */
+
+.tysha-hero__title {
+	margin-top: 0;
+	max-width: 12ch;
+	font-weight: 450;
+	letter-spacing: -0.025em;
+	line-height: 1.02;
+}
+
+.tysha-hero__img img {
+	width: 100%;
+}
+
+.tysha-facts {
+	margin-top: var(--wp--preset--spacing--50) !important;
+	border-top: 1px solid var(--tysha-line);
+	padding-top: var(--wp--preset--spacing--30);
+	gap: var(--wp--preset--spacing--30);
+}
+
+.tysha-facts p {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-soft);
+}
+
+.tysha-facts strong {
+	display: block;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 500;
+	color: var(--wp--preset--color--ink);
+}
+
+/* ---------- Category index ---------- */
+
+.tysha-cats__title {
+	max-width: 16ch;
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+.is-style-tysha-index {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	counter-reset: tysha-index;
+	border-top: 1px solid var(--tysha-line);
+}
+
+.is-style-tysha-index li {
+	counter-increment: tysha-index;
+	border-bottom: 1px solid var(--tysha-line);
+	margin: 0;
+}
+
+.is-style-tysha-index a {
+	display: grid;
+	grid-template-columns: 3rem 1fr auto;
+	align-items: baseline;
+	gap: 0 1rem;
+	padding: 1.15rem 0;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+	transition: padding .3s var(--tysha-ease), color .2s;
+}
+
+.is-style-tysha-index a::before {
+	content: counter(tysha-index, decimal-leading-zero);
+	font-size: var(--wp--preset--font-size--x-small);
+	letter-spacing: 0.08em;
+	color: var(--wp--preset--color--clay);
+}
+
+.is-style-tysha-index a::after {
+	content: "→";
+	transition: transform .3s var(--tysha-ease);
+}
+
+.is-style-tysha-index a:hover {
+	color: var(--wp--preset--color--leaf);
+	padding-left: 0.5rem;
+}
+
+.is-style-tysha-index a:hover::after {
+	transform: translateX(4px);
+}
+
+.tysha-index__name {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--x-large);
+	line-height: 1.15;
+}
+
+.tysha-index__note {
+	grid-column: 2;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-soft);
+}
+
+.is-style-tysha-index a::after {
+	grid-column: 3;
+	grid-row: 1 / span 2;
+	align-self: center;
+}
+
+/* ---------- Product cards (product collection) ---------- */
+
+.tysha-section-head {
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+.tysha-section-head h2 {
+	margin: 0;
+}
+
+.tysha-grid .wc-block-product-template,
+.tysha-related {
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30) !important;
+}
+
+.wc-block-product .wc-block-components-product-image,
+.tysha-related .wc-block-components-product-image {
+	margin-bottom: 0.85rem !important;
+	border-radius: var(--tysha-radius);
+	overflow: hidden;
+	background: var(--wp--preset--color--surface);
+}
+
+.wc-block-product .wc-block-components-product-image img {
+	transition: transform .6s var(--tysha-ease);
+}
+
+.wc-block-product:hover .wc-block-components-product-image img {
+	transform: scale(1.035);
+}
+
+.tysha-card__title,
+.wc-block-product .wp-block-post-title {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large) !important;
+	font-weight: 500;
+	line-height: 1.2 !important;
+	margin: 0 0 0.35rem !important;
+	text-align: left !important;
+}
+
+.wc-block-product .wc-block-components-product-price,
+.tysha-related .wc-block-components-product-price {
+	text-align: left !important;
+	font-size: var(--wp--preset--font-size--medium);
+	margin-bottom: 0.75rem !important;
+	color: var(--wp--preset--color--ink);
+}
+
+.wc-block-product .wc-block-components-product-button {
+	align-items: flex-start !important;
+}
+
+.wc-block-product .wc-block-components-product-button .wp-block-button__link,
+.wc-block-product .wc-block-components-product-button .wc-block-components-product-button__button {
+	background: transparent;
+	color: var(--wp--preset--color--ink);
+	box-shadow: inset 0 0 0 1px var(--wp--preset--color--ink);
+	font-size: var(--wp--preset--font-size--x-small);
+	padding: 0.65em 1.1em;
+	border-radius: var(--tysha-radius);
+}
+
+.wc-block-product .wc-block-components-product-button .wp-block-button__link:hover,
+.wc-block-product .wc-block-components-product-button .wc-block-components-product-button__button:hover {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+}
+
+.wc-block-components-product-sale-badge,
+.wc-block-components-sale-badge {
+	background: var(--wp--preset--color--clay) !important;
+	color: #fff !important;
+	border: 0 !important;
+	border-radius: 2px !important;
+	font-size: 0.6875rem !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* ---------- Brewing guide ---------- */
+
+.tysha-brew h2 {
+	color: var(--wp--preset--color--paper);
+}
+
+.tysha-brew__img {
+	margin-top: var(--wp--preset--spacing--40);
+	max-width: 20rem;
+}
+
+.is-style-tysha-guide table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.is-style-tysha-guide th,
+.is-style-tysha-guide td {
+	border: 0;
+	border-bottom: 1px solid rgba(244, 239, 230, .18);
+	padding: 1.15rem 0.75rem 1.15rem 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+.is-style-tysha-guide thead th {
+	font-size: var(--wp--preset--font-size--x-small);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: #c7d1bf;
+	border-bottom-color: rgba(244, 239, 230, .4);
+}
+
+.is-style-tysha-guide tbody td:first-child {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.2;
+}
+
+.is-style-tysha-guide tbody td small {
+	display: block;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--x-small);
+	color: #c7d1bf;
+	margin-top: 0.2rem;
+}
+
+.is-style-tysha-guide tbody td:nth-child(2) {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: #f3c9a8;
+	font-weight: 600;
+}
+
+@media (max-width: 600px) {
+	.is-style-tysha-guide thead th:last-child,
+	.is-style-tysha-guide tbody td:last-child {
+		display: none;
+	}
+}
+
+/* ---------- Story / steps / service ---------- */
+
+.tysha-steps {
+	margin-top: var(--wp--preset--spacing--40) !important;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.tysha-steps__num {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--x-large);
+	color: var(--wp--preset--color--clay);
+	line-height: 1;
+	margin-bottom: 0.5rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--tysha-line);
+}
+
+.tysha-steps p:not(.tysha-steps__num) {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-soft);
+}
+
+.tysha-service__grid {
+	gap: var(--wp--preset--spacing--30);
+}
+
+.tysha-service__item {
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--tysha-line);
+	border-radius: var(--tysha-radius);
+	padding: var(--wp--preset--spacing--40);
+}
+
+.tysha-service__item h3 {
+	margin-top: 0;
+}
+
+.tysha-service__item p {
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-soft);
+	margin-bottom: 0;
+}
+
+/* ---------- Footer ---------- */
+
+.tysha-footer a {
+	color: var(--wp--preset--color--paper);
+	text-decoration: none;
+}
+
+.tysha-footer a:hover {
+	text-decoration: underline;
+}
+
+.tysha-footer__brand {
+	font-size: var(--wp--preset--font-size--xx-large);
+	line-height: 1;
+	margin-bottom: 1rem;
+}
+
+.tysha-footer__title {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--x-small) !important;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #9d998f;
+}
+
+.tysha-footer__links {
+	list-style: none;
+	padding: 0;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.tysha-footer__links li + li {
+	margin-top: 0.45rem;
+}
+
+.tysha-footer__rule {
+	margin-top: var(--wp--preset--spacing--50) !important;
+	margin-bottom: var(--wp--preset--spacing--30) !important;
+	border: 0;
+	height: 1px;
+	opacity: 1;
+}
+
+/* ---------- Catalog ---------- */
+
+.tysha-catalog__head h1 {
+	margin-bottom: 0.25rem;
+}
+
+.tysha-catalog__head .wp-block-term-description {
+	color: var(--wp--preset--color--ink-soft);
+	max-width: 40rem;
+}
+
+.wp-block-categories.is-style-tysha-chips {
+	list-style: none;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: var(--wp--preset--spacing--30);
+}
+
+.wp-block-categories.is-style-tysha-chips li {
+	margin: 0;
+}
+
+.wp-block-categories.is-style-tysha-chips a {
+	display: inline-block;
+	padding: 0.45rem 0.95rem;
+	border: 1px solid var(--tysha-line);
+	border-radius: 999px;
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+	font-size: var(--wp--preset--font-size--small);
+	background: var(--wp--preset--color--surface);
+	transition: border-color .2s, background-color .2s;
+}
+
+.wp-block-categories.is-style-tysha-chips a:hover,
+.wp-block-categories.is-style-tysha-chips .current-cat a {
+	border-color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+}
+
+.tysha-catalog__bar {
+	border-top: 1px solid var(--tysha-line);
+	padding-top: var(--wp--preset--spacing--20);
+	margin-bottom: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--ink-soft);
+}
+
+.tysha-catalog__bar .woocommerce-ordering select,
+.woocommerce-ordering select {
+	border: 1px solid var(--tysha-line);
+	background-color: var(--wp--preset--color--surface);
+	border-radius: var(--tysha-radius);
+	padding: 0.45rem 2rem 0.45rem 0.75rem;
+	font: inherit;
+	color: var(--wp--preset--color--ink);
+}
+
+.woocommerce-breadcrumb {
+	color: var(--wp--preset--color--ink-soft);
+}
+
+.woocommerce-breadcrumb a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ---------- Single product ---------- */
+
+.tysha-product__summary > * + * {
+	margin-top: 1rem;
+}
+
+.tysha-product__summary h1 {
+	margin-top: 0.25rem !important;
+}
+
+.tysha-product__excerpt {
+	color: var(--wp--preset--color--ink-soft);
+}
+
+.tysha-product__perks {
+	border-top: 1px solid var(--tysha-line);
+	border-bottom: 1px solid var(--tysha-line);
+	padding: 0.85rem 0;
+}
+
+.tysha-product__perks p {
+	margin: 0.2rem 0;
+	padding-left: 1.25rem;
+	position: relative;
+}
+
+.tysha-product__perks p::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.6em;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--leaf);
+}
+
+.tysha-product .woocommerce-product-gallery__image img,
+.tysha-product .woocommerce-product-gallery img {
+	border-radius: var(--tysha-radius);
+}
+
+.tysha-product .flex-control-thumbs {
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 0.5rem !important;
+}
+
+.tysha-product .flex-control-thumbs li {
+	width: 5rem !important;
+}
+
+.wp-block-add-to-cart-form form.cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75rem;
+}
+
+.wp-block-add-to-cart-form .variations {
+	width: 100%;
+}
+
+.wp-block-add-to-cart-form .variations select {
+	height: auto;
+	line-height: 1.4;
+	padding: 0.6rem 2.25rem 0.6rem 0.75rem;
+	border: 1px solid var(--tysha-line);
+	border-radius: var(--tysha-radius);
+	background: var(--wp--preset--color--surface);
+	font: inherit;
+	min-width: 12rem;
+}
+
+.wp-block-add-to-cart-form .single_variation_wrap {
+	width: 100%;
+}
+
+.wp-block-add-to-cart-form .woocommerce-variation-add-to-cart {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: stretch;
+}
+
+.wp-block-add-to-cart-form .quantity .qty {
+	height: 100%;
+	min-height: 3rem;
+	width: 4.5rem;
+	border: 1px solid var(--wp--preset--color--ink);
+	border-radius: var(--tysha-radius);
+	background: transparent;
+	font: inherit;
+	text-align: center;
+}
+
+.wp-block-add-to-cart-form .single_add_to_cart_button {
+	min-height: 3rem;
+	padding-inline: 2rem !important;
+	border-radius: var(--tysha-radius) !important;
+	background: var(--wp--preset--color--ink) !important;
+	color: var(--wp--preset--color--paper) !important;
+}
+
+.wp-block-add-to-cart-form .single_add_to_cart_button:hover {
+	background: var(--wp--preset--color--leaf) !important;
+}
+
+.wp-block-woocommerce-product-details {
+	margin-top: var(--wp--preset--spacing--60) !important;
+}
+
+.wp-block-woocommerce-product-details .woocommerce-tabs ul.tabs {
+	border-bottom: 1px solid var(--tysha-line) !important;
+}
+
+.woocommerce-product-attributes th {
+	text-align: left;
+	font-weight: 600;
+	width: 40%;
+}
+
+.woocommerce-product-attributes th,
+.woocommerce-product-attributes td {
+	border-bottom: 1px solid var(--tysha-line);
+	padding: 0.6rem 0.5rem 0.6rem 0;
+}
+
+/* Classic gallery inside the block template: use the whole column. */
+.tysha-product .woocommerce-product-gallery {
+	width: 100% !important;
+	float: none !important;
+	margin: 0 !important;
+}
+
+.tysha-product__media {
+	position: relative;
+}
+
+/* ---------- Store notice (demo banner) ---------- */
+
+.woocommerce-store-notice,
+p.demo_store {
+	background: var(--wp--preset--color--clay) !important;
+	color: #fff !important;
+	font-size: var(--wp--preset--font-size--x-small) !important;
+	letter-spacing: 0.02em;
+}
+
+.woocommerce-store-notice a {
+	color: #fff !important;
+}
+
+/* ---------- Cart & classic checkout ---------- */
+
+.tysha-checkout .woocommerce form .form-row input.input-text,
+.tysha-checkout .woocommerce form .form-row textarea,
+.tysha-checkout .woocommerce form .form-row select,
+.tysha-checkout .uack-np input[type="text"] {
+	border: 1px solid #cfc5b4;
+	border-radius: var(--tysha-radius);
+	background: var(--wp--preset--color--surface);
+	padding: 0.7rem 0.85rem;
+	font: inherit;
+	line-height: 1.3;
+	color: var(--wp--preset--color--ink);
+}
+
+.tysha-checkout .woocommerce form .form-row input.input-text:focus,
+.tysha-checkout .uack-np input[type="text"]:focus {
+	outline: 2px solid var(--wp--preset--color--leaf);
+	outline-offset: 1px;
+}
+
+.tysha-checkout .woocommerce form .form-row label {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	margin-bottom: 0.3rem;
+}
+
+.tysha-checkout #customer_details h3,
+.tysha-checkout #order_review_heading {
+	font-size: var(--wp--preset--font-size--large);
+	margin-top: 0;
+}
+
+@media (min-width: 900px) {
+	.tysha-checkout form.checkout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		column-gap: var(--wp--preset--spacing--50);
+		align-items: start;
+	}
+
+	.tysha-checkout form.checkout > .woocommerce-NoticeGroup {
+		grid-column: 1 / -1;
+	}
+
+	.tysha-checkout form.checkout #customer_details {
+		grid-column: 1;
+		grid-row: span 2;
+	}
+
+	.tysha-checkout form.checkout #order_review_heading,
+	.tysha-checkout form.checkout #order_review {
+		grid-column: 2;
+	}
+
+	.tysha-checkout form.checkout #order_review {
+		align-self: start;
+		position: sticky;
+		top: calc(var(--wp--custom--header-height) + 1.5rem);
+	}
+
+	.tysha-checkout #customer_details .col-1,
+	.tysha-checkout #customer_details .col-2 {
+		float: none;
+		width: 100%;
+	}
+}
+
+.tysha-checkout #order_review {
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--tysha-line);
+	border-radius: var(--tysha-radius);
+	padding: var(--wp--preset--spacing--30);
+}
+
+.tysha-checkout table.shop_table {
+	border: 0;
+	border-collapse: collapse;
+	width: 100%;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.tysha-checkout table.shop_table th,
+.tysha-checkout table.shop_table td {
+	border-top: 1px solid var(--tysha-line);
+	padding: 0.7rem 0;
+	text-align: left;
+}
+
+.tysha-checkout table.shop_table td:last-child,
+.tysha-checkout table.shop_table tfoot td {
+	text-align: right;
+}
+
+.tysha-checkout #shipping_method {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+}
+
+.tysha-checkout #payment {
+	background: transparent !important;
+	border-radius: 0;
+}
+
+.tysha-checkout #payment ul.payment_methods {
+	border-bottom: 1px solid var(--tysha-line) !important;
+	padding: 0.5rem 0 1rem !important;
+}
+
+.tysha-checkout #payment div.payment_box {
+	background: var(--wp--preset--color--paper) !important;
+	color: var(--wp--preset--color--ink-soft) !important;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.tysha-checkout #payment div.payment_box::before {
+	border-bottom-color: var(--wp--preset--color--paper) !important;
+}
+
+.tysha-checkout #place_order {
+	width: 100%;
+	min-height: 3.25rem;
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+	border-radius: var(--tysha-radius);
+	font-weight: 600;
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.tysha-checkout #place_order:hover {
+	background: var(--wp--preset--color--leaf);
+}
+
+.tysha-page-title {
+	margin-bottom: var(--wp--preset--spacing--40);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* ---------- Late overrides of WooCommerce defaults ---------- */
+
+.tysha-product .wp-block-woocommerce-product-image-gallery {
+	max-width: none;
+}
+
+.tysha-product .variations select {
+	height: auto !important;
+	min-height: 2.75rem;
+	line-height: 1.4 !important;
+	padding: 0.6rem 2.25rem 0.6rem 0.75rem !important;
+}
+
+.uack-wfp {
+	background: var(--wp--preset--color--surface);
+	border-color: var(--tysha-line) !important;
+}
+
+.uack-wfp .button {
+	font: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	padding: 0.75em 1.25em;
+	border-radius: var(--tysha-radius);
+	border: 1px solid var(--wp--preset--color--ink);
+	background: transparent;
+	color: var(--wp--preset--color--ink);
+	cursor: pointer;
+}
+
+.uack-wfp .button.alt {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+}
+
+.uack-wfp .button:hover {
+	background: var(--wp--preset--color--leaf);
+	border-color: var(--wp--preset--color--leaf);
+	color: var(--wp--preset--color--paper);
+}
+
+.uack-wfp__actions a.button {
+	text-decoration: none;
+}
+
+/* Tablet: tighter header so six links fit next to the logo and icons. */
+@media (min-width: 600px) and (max-width: 1023px) {
+	.tysha-nav .wp-block-navigation__container {
+		gap: 1rem !important;
+	}
+
+	.tysha-nav {
+		font-size: var(--wp--preset--font-size--x-small) !important;
+	}
+}
+
+/* Related products (5-column flex template from WooCommerce): 3 per row on tablets. */
+@media (min-width: 600px) and (max-width: 1023px) {
+	.wc-block-product-template.is-flex-container.columns-5 > li {
+		width: calc(33.333% - 1rem) !important;
+	}
+}
+
+/* Stacked columns: keep tall photos from taking a whole screen. */
+@media (max-width: 781px) {
+	.tysha-story__img,
+	.tysha-cats__img {
+		max-width: 26rem;
+	}
+
+	.tysha-cats__img img,
+	.tysha-story__img img {
+		aspect-ratio: 4 / 3 !important;
+	}
+}
+
+/* Store notice basics (the classic WooCommerce stylesheet is not loaded on block-only pages). */
+.woocommerce-store-notice,
+p.demo_store {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 99998;
+	margin: 0;
+	padding: 0.85em 1em;
+	text-align: center;
+}
+
+.woocommerce-store-notice__dismiss-link {
+	margin-left: 0.75em;
+}
