@@ -62,13 +62,23 @@ final class Settings {
 		return 'yes' === self::get( $key );
 	}
 
-	/**
-	 * Hooks.
-	 */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ), 60 );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		// options.php requires manage_options by default; Shop Managers must be able to save too.
+		add_filter( 'option_page_capability_' . self::GROUP, array( __CLASS__, 'capability' ) );
+		// Changed key or test mode → cached API answers are no longer valid.
+		add_action( 'update_option_' . self::OPTION, array( NovaPoshtaClient::class, 'flush_cache' ) );
 		add_action( 'admin_post_uack_np_test', array( __CLASS__, 'handle_connection_test' ) );
+	}
+
+	/**
+	 * Capability needed to save the settings.
+	 *
+	 * @return string
+	 */
+	public static function capability() {
+		return 'manage_woocommerce';
 	}
 
 	/**
@@ -172,12 +182,14 @@ final class Settings {
 			return;
 		}
 
+		$is_secret = 'password' === $args['type'];
 		printf(
-			'<input type="%1$s" id="%2$s" name="%3$s" value="%4$s" class="regular-text" autocomplete="off">',
+			'<input type="%1$s" id="%2$s" name="%3$s" value="%4$s" placeholder="%5$s" class="regular-text" autocomplete="off">',
 			esc_attr( $args['type'] ),
 			esc_attr( $args['label_for'] ),
 			esc_attr( $name ),
-			esc_attr( $value )
+			esc_attr( $is_secret ? '' : $value ),
+			esc_attr( $is_secret && '' !== $value ? __( 'Saved. Leave empty to keep it.', 'ua-commerce-kit' ) : '' )
 		);
 		if ( '' !== $args['help'] ) {
 			echo '<p class="description">' . esc_html( $args['help'] ) . '</p>';
@@ -199,13 +211,19 @@ final class Settings {
 				$output[ $key ] = ( isset( $input[ $key ] ) && 'yes' === $input[ $key ] ) ? 'yes' : 'no';
 				continue;
 			}
-			$output[ $key ] = isset( $input[ $key ] ) ? sanitize_text_field( wp_unslash( $input[ $key ] ) ) : $default;
+			// options.php has already unslashed $_POST, so no wp_unslash() here.
+			$output[ $key ] = isset( $input[ $key ] ) ? sanitize_text_field( (string) $input[ $key ] ) : $default;
+		}
+
+		// Secrets are not printed back into the form: an empty field means "keep the saved value".
+		foreach ( array( 'np_api_key', 'crm_api_key' ) as $secret ) {
+			if ( '' === $output[ $secret ] ) {
+				$output[ $secret ] = self::get( $secret );
+			}
 		}
 
 		$output['crm_source_id']      = '' === $output['crm_source_id'] ? '' : (string) absint( $output['crm_source_id'] );
 		$output['np_sender_city_ref'] = preg_replace( '/[^a-zA-Z0-9\-]/', '', $output['np_sender_city_ref'] );
-
-		NovaPoshtaClient::flush_cache();
 
 		return $output;
 	}
