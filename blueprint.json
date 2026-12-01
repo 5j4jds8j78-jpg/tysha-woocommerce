@@ -46,7 +46,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/OWNER/REPO/main/dist/tysha.zip"
+        "url": "https://raw.githubusercontent.com/5j4jds8j78-jpg/tysha-woocommerce/main/dist/tysha.zip"
       },
       "options": {
         "activate": true
@@ -56,7 +56,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/OWNER/REPO/main/dist/ua-commerce-kit.zip"
+        "url": "https://raw.githubusercontent.com/5j4jds8j78-jpg/tysha-woocommerce/main/dist/ua-commerce-kit.zip"
       },
       "options": {
         "activate": true
@@ -66,7 +66,7 @@
       "step": "unzip",
       "zipFile": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/OWNER/REPO/main/dist/tysha-demo.zip"
+        "url": "https://raw.githubusercontent.com/5j4jds8j78-jpg/tysha-woocommerce/main/dist/tysha-demo.zip"
       },
       "extractToPath": "/tmp/tysha-demo"
     },
