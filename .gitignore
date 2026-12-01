@@ -1,0 +1,13 @@
+# Local tooling
+node_modules/
+__pycache__/
+_tmp/
+*.log
+.DS_Store
+Thumbs.db
+# Local Playground site directories
+site*/
+
+# Private notes for the author (not published)
+CHEATSHEET_RU.md
+fh_description.txt

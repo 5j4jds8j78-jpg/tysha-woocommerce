@@ -1,0 +1,34 @@
+CREDITS — Tysha demo shop
+=========================
+
+"Тиша" (Tysha) is a fictional brand. No real brands, logos or people are used.
+
+PHOTOS — all CC0 1.0 (public domain dedication), found via Openverse (openverse.org,
+filter license=cc0) and downloaded from the original source pages below. Resized/cropped.
+
+Product photos (demo/images/)
+  p-sencha.jpg             rawpixel — "Free dried leaf tea closeup"            https://www.rawpixel.com/image/5902483/photo-image-background-public-domain-food
+  p-matcha.jpg             rawpixel — "Green matcha powder"                    https://www.rawpixel.com/image/6021237/green-matcha-powder-free-public-domain-cc0-image
+  p-earl-grey.jpg          rawpixel — "Botanical nature & plant leaves"        https://www.rawpixel.com/image/6036853/photo-image-public-domain-plant-nature
+  p-flowering-jasmine.jpg  rawpixel — "Free herbal tea photo"                  https://www.rawpixel.com/image/5911404/image-public-domain-free-herb
+  p-meadow-blend.jpg       rawpixel — "Tea leaves, herbal drink"               https://www.rawpixel.com/image/6031469/photo-image-public-domain-leaf-free
+  p-chamomile.jpg          rawpixel — CC0 photo                                https://www.rawpixel.com/image/5942454/free-public-domain-cc0-photo
+  p-rosehip.jpg            rawpixel — "Pile dried rosehips"                    https://www.rawpixel.com/image/6041060/photo-image-public-domain-rose-fruit
+  p-teapot-dusk.jpg        StockSnap, Nashad Abdu — "Ceramic Teapot"           https://stocksnap.io/photo/ceramic-teapot-5811FEC469
+  p-kyusu-white.jpg        StockSnap, Burst — "Hot Teapot"                     https://stocksnap.io/photo/hot-teapot-RVFDXZEEFB
+  p-cup-clay.jpg           rawpixel / Art Institute of Chicago — ceramic cup   https://www.rawpixel.com/image/8953512/cup
+  p-infuser.jpg            rawpixel — CC0 photo                                https://www.rawpixel.com/image/5972941/free-public-domain-cc0-photo
+
+Theme photos (theme/tysha/assets/images/)
+  hero.jpg, hero-640.jpg   rawpixel — "Korean tea set with teapot and cup"     https://www.rawpixel.com/image/5965335/korean-tea-set-with-teapot-and-cup
+  cat-green*.jpg           rawpixel — "Free fresh green tea leaf"              https://www.rawpixel.com/image/5908327/image-public-domain-plant-green
+  story*.jpg               rawpixel — "Free porcelain Asian tea set"           https://www.rawpixel.com/image/5915094/image-public-domain-white-free
+  brew*.jpg                rawpixel — "Free pouring green tea ceramic"         https://www.rawpixel.com/image/5915291/image-public-domain-leaf-green
+
+FONTS — SIL Open Font License 1.1 (self-hosted, latin + cyrillic subsets from Google Fonts)
+  Literata  — TypeTogether        https://fonts.google.com/specimen/Literata
+  Manrope   — Mikhail Sharanda    https://fonts.google.com/specimen/Manrope
+
+SOFTWARE
+  WordPress, WooCommerce — GPL-2.0-or-later (installed by the blueprint, not bundled).
+  Theme and plugin code in this repository — GPL-2.0-or-later.
