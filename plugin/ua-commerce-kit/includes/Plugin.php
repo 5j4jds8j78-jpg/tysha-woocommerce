@@ -25,9 +25,6 @@ final class Plugin {
 	 */
 	const VERSION_OPTION = 'uack_version';
 
-	/**
-	 * Called on plugins_loaded.
-	 */
 	public static function boot() {
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 
@@ -44,6 +41,28 @@ final class Plugin {
 		add_filter( 'woocommerce_shipping_methods', array( __CLASS__, 'register_shipping_method' ) );
 		add_filter( 'woocommerce_payment_gateways', array( __CLASS__, 'register_gateway' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( PLUGIN_FILE ), array( __CLASS__, 'action_links' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'test_mode_notice' ) );
+	}
+
+	/**
+	 * Persistent warning while WayForPay is enabled in test mode: the test secret is public,
+	 * so anyone could "pay" an order with a self-signed callback.
+	 */
+	public static function test_mode_notice() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		$settings = (array) get_option( 'woocommerce_' . Gateway::ID . '_settings', array() );
+		if ( 'yes' !== ( $settings['enabled'] ?? 'no' ) || 'no' === ( $settings['testmode'] ?? 'yes' ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+			esc_html__( 'WayForPay is in test mode.', 'ua-commerce-kit' ),
+			esc_html__( 'Payments are not real and the test secret key is public. Switch to live credentials before accepting orders.', 'ua-commerce-kit' ),
+			esc_url( admin_url( 'admin.php?page=wc-settings&tab=checkout&section=' . Gateway::ID ) ),
+			esc_html__( 'Open settings', 'ua-commerce-kit' )
+		);
 	}
 
 	/**

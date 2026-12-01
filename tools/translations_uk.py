@@ -92,6 +92,12 @@ PLUGIN = {
  'emulate the signed WayForPay callback without leaving the site. It goes through the same signature check and status logic as a real callback.': 'емуляція підписаного callback від WayForPay без переходу з сайту. Проходить ту саму перевірку підпису та логіку статусів, що й справжній callback.',
  'Emulate successful payment': 'Емулювати успішну оплату',
  'Emulate declined payment': 'Емулювати відмову',
+ '%s is a required field.': '%s — обов’язкове поле.',
+ 'WayForPay is in test mode.': 'WayForPay працює в тестовому режимі.',
+ 'Payments are not real and the test secret key is public. Switch to live credentials before accepting orders.': 'Платежі не справжні, а тестовий секретний ключ публічний. Перед прийомом замовлень увімкніть робочі ключі.',
+ 'Open settings': 'Відкрити налаштування',
+ 'Saved. Leave empty to keep it.': 'Збережено. Залиште порожнім, щоб не змінювати.',
+ 'WayForPay: partial refund of %1$s %2$s. Create the refund in WooCommerce manually.': 'WayForPay: часткове повернення %1$s %2$s. Оформіть повернення в WooCommerce вручну.',
 }
 THEME = {
  'Brewing guide': 'Таблиця заварювання',

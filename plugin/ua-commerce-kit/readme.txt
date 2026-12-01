@@ -3,7 +3,7 @@ Tags: woocommerce, nova poshta, wayforpay, keycrm, ukraine
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 
 Demo integration for Ukrainian WooCommerce stores: Nova Poshta warehouse delivery, WayForPay payments (sandbox) and optional KeyCRM order export.
@@ -20,6 +20,14 @@ Demo integration for Ukrainian WooCommerce stores: Nova Poshta warehouse deliver
 This is a portfolio demo. Review the API field mapping against your own Nova Poshta / WayForPay / KeyCRM accounts before using it in production.
 
 == Changelog ==
+
+= 0.2.0 =
+* WayForPay: one order reference per attempt, reused on reload / second tab; callbacks accepted for every reference issued to the order.
+* WayForPay: admin notice while test mode is on; partial refunds only add a note; fees sent as lines.
+* Nova Poshta: the server resolves city and warehouse names from the search results it served (hidden name fields are ignored); rate limit and 60-second circuit breaker for the search endpoints.
+* "Simplify checkout" hides address fields only while Nova Poshta is selected; other methods still validate them.
+* KeyCRM: shipping price and discount in the payload, no retries on 4xx, personal data masked in dry-run logs.
+* Settings can be saved by Shop Managers; secrets are no longer printed back into the form.
 
 = 0.1.0 =
 * First public demo.

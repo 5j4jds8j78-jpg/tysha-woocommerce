@@ -56,6 +56,9 @@ msgstr "Знайдено варіантів: %d"
 msgid "%s region"
 msgstr "%s обл."
 
+msgid "%s is a required field."
+msgstr "%s — обов’язкове поле."
+
 msgid "Please choose a city for Nova Poshta delivery from the list."
 msgstr "Оберіть місто доставки Новою Поштою зі списку."
 
@@ -100,6 +103,15 @@ msgstr "Ціна з API"
 
 msgid "Calculate the price with the Nova Poshta API (needs an API key and sender city)."
 msgstr "Рахувати вартість через API Нової Пошти (потрібні ключ API та місто відправника)."
+
+msgid "WayForPay is in test mode."
+msgstr "WayForPay працює в тестовому режимі."
+
+msgid "Payments are not real and the test secret key is public. Switch to live credentials before accepting orders."
+msgstr "Платежі не справжні, а тестовий секретний ключ публічний. Перед прийомом замовлень увімкніть робочі ключі."
+
+msgid "Open settings"
+msgstr "Відкрити налаштування"
 
 msgid "Settings"
 msgstr "Налаштування"
@@ -158,6 +170,9 @@ msgstr "Тестовий прогін"
 msgid "Do not call the API: write the request body to WooCommerce → Status → Logs instead."
 msgstr "Не викликати API, а записувати тіло запиту в WooCommerce → Стан → Журнали."
 
+msgid "Saved. Leave empty to keep it."
+msgstr "Збережено. Залиште порожнім, щоб не змінювати."
+
 msgid "Demo integration. WayForPay is configured in WooCommerce → Settings → Payments."
 msgstr "Демо-інтеграція. WayForPay налаштовується в WooCommerce → Налаштування → Платежі."
 
@@ -196,6 +211,9 @@ msgstr "WayForPay: оплату підтверджено (картка %s)."
 
 msgid "WayForPay: %1$s (%2$s)."
 msgstr "WayForPay: %1$s (%2$s)."
+
+msgid "WayForPay: partial refund of %1$s %2$s. Create the refund in WooCommerce manually."
+msgstr "WayForPay: часткове повернення %1$s %2$s. Оформіть повернення в WooCommerce вручну."
 
 msgid "WayForPay: payment refunded."
 msgstr "WayForPay: кошти повернуто."

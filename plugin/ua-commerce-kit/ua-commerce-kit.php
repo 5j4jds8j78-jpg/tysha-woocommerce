@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name:          UA Commerce Kit (demo)
- * Plugin URI:           https://github.com/
+ * Plugin URI:           https://github.com/5j4jds8j78-jpg/tysha-woocommerce
  * Description:          Demo integration for WooCommerce: Nova Poshta warehouse delivery with city/warehouse search, WayForPay payments (sandbox) and optional KeyCRM order sync.
- * Version:              0.1.0
+ * Version:              0.2.0
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -22,7 +22,7 @@ namespace UACommerceKit;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const PLUGIN_FILE = __FILE__;
 
 define( 'UACK_DIR', plugin_dir_path( __FILE__ ) );

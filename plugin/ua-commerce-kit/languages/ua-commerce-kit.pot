@@ -52,6 +52,9 @@ msgstr ""
 msgid "%s region"
 msgstr ""
 
+msgid "%s is a required field."
+msgstr ""
+
 msgid "Please choose a city for Nova Poshta delivery from the list."
 msgstr ""
 
@@ -95,6 +98,15 @@ msgid "Live price"
 msgstr ""
 
 msgid "Calculate the price with the Nova Poshta API (needs an API key and sender city)."
+msgstr ""
+
+msgid "WayForPay is in test mode."
+msgstr ""
+
+msgid "Payments are not real and the test secret key is public. Switch to live credentials before accepting orders."
+msgstr ""
+
+msgid "Open settings"
 msgstr ""
 
 msgid "Settings"
@@ -154,6 +166,9 @@ msgstr ""
 msgid "Do not call the API: write the request body to WooCommerce → Status → Logs instead."
 msgstr ""
 
+msgid "Saved. Leave empty to keep it."
+msgstr ""
+
 msgid "Demo integration. WayForPay is configured in WooCommerce → Settings → Payments."
 msgstr ""
 
@@ -191,6 +206,9 @@ msgid "WayForPay: payment approved (card %s)."
 msgstr ""
 
 msgid "WayForPay: %1$s (%2$s)."
+msgstr ""
+
+msgid "WayForPay: partial refund of %1$s %2$s. Create the refund in WooCommerce manually."
 msgstr ""
 
 msgid "WayForPay: payment refunded."
