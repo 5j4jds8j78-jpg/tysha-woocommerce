@@ -28,11 +28,10 @@ final class OrderSync {
 	const MAX_ATTEMPTS = 3;
 	const META_ID      = '_uack_keycrm_id';
 
-	/**
-	 * Hooks.
-	 */
 	public static function init() {
 		add_action( 'woocommerce_order_status_processing', array( __CLASS__, 'maybe_queue' ) );
+		// Virtual orders can jump straight to "completed".
+		add_action( 'woocommerce_order_status_completed', array( __CLASS__, 'maybe_queue' ) );
 		add_action( self::ACTION, array( __CLASS__, 'export' ), 10, 2 );
 
 		add_filter( 'woocommerce_order_actions', array( __CLASS__, 'order_action' ) );
@@ -110,7 +109,7 @@ final class OrderSync {
 		$api_key = Settings::get( 'crm_api_key' );
 
 		if ( Settings::enabled( 'crm_dry_run' ) || '' === $api_key ) {
-			$logger->info( 'Dry run, order #' . $order_id . ': ' . wp_json_encode( $payload, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ), $context );
+			$logger->info( 'Dry run, order #' . $order_id . ': ' . wp_json_encode( self::mask_personal_data( $payload ), JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT ), $context );
 			$order->add_order_note( __( 'KeyCRM (dry run): request body written to WooCommerce → Status → Logs (uack-keycrm).', 'ua-commerce-kit' ) );
 			return;
 		}
@@ -142,7 +141,11 @@ final class OrderSync {
 		$error = is_wp_error( $response ) ? $response->get_error_message() : 'HTTP ' . $code . ' ' . wp_remote_retrieve_body( $response );
 		$logger->error( 'Order #' . $order_id . ' export failed (attempt ' . $attempt . '): ' . $error, $context );
 
-		if ( $attempt < self::MAX_ATTEMPTS ) {
+		// Retry only what can succeed later: network errors, rate limiting and server errors.
+		// A 4xx answer (bad token, validation error) needs a human, not a retry.
+		$retryable = 0 === $code || 429 === $code || $code >= 500;
+
+		if ( $retryable && $attempt < self::MAX_ATTEMPTS ) {
 			self::queue( (int) $order_id, $attempt + 1, 300 * $attempt ); // 5 min, then 10 min.
 		} else {
 			/* translators: %s: error message */
@@ -175,15 +178,15 @@ final class OrderSync {
 		$full_name = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
 
 		return array(
-			'source_id'     => (int) Settings::get( 'crm_source_id' ),
-			'source_uuid'   => 'wc-' . $order->get_id(),
-			'buyer_comment' => $order->get_customer_note(),
-			'buyer'         => array(
+			'source_id'       => (int) Settings::get( 'crm_source_id' ),
+			'source_uuid'     => 'wc-' . $order->get_id(),
+			'buyer_comment'   => $order->get_customer_note(),
+			'buyer'           => array(
 				'full_name' => $full_name,
 				'email'     => $order->get_billing_email(),
 				'phone'     => $order->get_billing_phone(),
 			),
-			'shipping'      => array(
+			'shipping'        => array(
 				'shipping_service'         => $order->get_shipping_method(),
 				'shipping_address_country' => 'Ukraine',
 				'shipping_address_city'    => $order->get_shipping_city(),
@@ -192,8 +195,11 @@ final class OrderSync {
 				'recipient_phone'          => $order->get_billing_phone(),
 				'warehouse_ref'            => (string) $order->get_meta( '_uack_np_warehouse_ref' ),
 			),
-			'products'      => $products,
-			'payments'      => array(
+			'products'        => $products,
+			// Without these the CRM total would differ from the payment for orders with paid shipping or coupons.
+			'shipping_price'  => round( (float) $order->get_shipping_total() + (float) $order->get_shipping_tax(), 2 ),
+			'discount_amount' => round( (float) $order->get_discount_total() + (float) $order->get_discount_tax(), 2 ),
+			'payments'        => array(
 				array(
 					'payment_method' => $order->get_payment_method_title(),
 					'amount'         => (float) $order->get_total(),
@@ -202,5 +208,24 @@ final class OrderSync {
 				),
 			),
 		);
+	}
+
+	/**
+	 * Hide e-mail and phone in log output (dry-run logs are readable by every shop manager).
+	 *
+	 * @param array $payload Request body.
+	 * @return array
+	 */
+	private static function mask_personal_data( array $payload ) {
+		$mask = static function ( $value ) {
+			$value = (string) $value;
+			return mb_strlen( $value ) > 4 ? mb_substr( $value, 0, 2 ) . str_repeat( '*', mb_strlen( $value ) - 4 ) . mb_substr( $value, -2 ) : '****';
+		};
+		foreach ( array( array( 'buyer', 'email' ), array( 'buyer', 'phone' ), array( 'shipping', 'recipient_phone' ) ) as $path ) {
+			if ( isset( $payload[ $path[0] ][ $path[1] ] ) && '' !== $payload[ $path[0] ][ $path[1] ] ) {
+				$payload[ $path[0] ][ $path[1] ] = $mask( $payload[ $path[0] ][ $path[1] ] );
+			}
+		}
+		return $payload;
 	}
 }
