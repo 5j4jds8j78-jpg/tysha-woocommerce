@@ -1,16 +1,16 @@
 /*
 Theme Name: Tysha
-Theme URI: https://github.com/
+Theme URI: https://github.com/5j4jds8j78-jpg/tysha-woocommerce
 Author: Eduard Tsapenko
-Description: Block theme for a small loose-leaf tea shop (demo project). Built for WooCommerce: product grid, single product, cart and checkout templates, editorial patterns and self-hosted variable fonts.
+Description: Block theme for a small loose-leaf tea shop (demo project). Store copy in the patterns is Ukrainian by design; UI strings use the tysha text domain. Built for WooCommerce: product grid, single product, cart and checkout templates, editorial patterns and self-hosted variable fonts.
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Version: 0.1.0
+Version: 0.2.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: tysha
-Tags: e-commerce, block-patterns, full-site-editing, wide-blocks, translation-ready
+Tags: e-commerce, block-patterns, full-site-editing, wide-blocks
 */
 
 /* Front-end styles live in assets/css/theme.css (inlined by WordPress when small enough). */

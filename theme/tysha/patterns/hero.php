@@ -49,9 +49,15 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:group {"align":"wide","className":"tysha-facts","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"14rem"}} -->
 <div class="wp-block-group alignwide tysha-facts">
+<?php if ( tysha_free_shipping_from() > 0 ) : ?>
 <!-- wp:paragraph -->
-<p><strong>від 1200 ₴</strong>доставка безкоштовна</p>
+<p><strong><?php echo esc_html( 'від ' . tysha_money( tysha_free_shipping_from() ) ); ?></strong>доставка безкоштовна</p>
 <!-- /wp:paragraph -->
+<?php else : ?>
+<!-- wp:paragraph -->
+<p><strong>Нова Пошта</strong>відділення та поштомати</p>
+<!-- /wp:paragraph -->
+<?php endif; ?>
 <!-- wp:paragraph -->
 <p><strong>1–2 дні</strong>до відділення чи поштомата</p>
 <!-- /wp:paragraph -->

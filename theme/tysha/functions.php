@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TYSHA_VERSION', '0.1.0' );
+define( 'TYSHA_VERSION', '0.2.0' );
 
 /**
  * Theme supports and text domain.
@@ -210,7 +210,11 @@ add_filter( 'woocommerce_enqueue_styles', 'tysha_trim_woocommerce_styles' );
  * and WooCommerce scripts that depend on it are footer scripts too.
  */
 function tysha_jquery_to_footer() {
-	if ( is_admin() || is_customize_preview() ) {
+	/*
+	 * Opt out with add_filter( 'tysha_scripts_in_footer', '__return_false' ) if a plugin prints
+	 * inline scripts in <head> that expect jQuery to be loaded already.
+	 */
+	if ( is_admin() || is_customize_preview() || ! apply_filters( 'tysha_scripts_in_footer', true ) ) {
 		return;
 	}
 	// WooCommerce's classic helpers (store notice, cookies) pull jQuery into <head>; move them too.
@@ -243,3 +247,43 @@ function tysha_meta_description() {
 	}
 }
 add_action( 'wp_head', 'tysha_meta_description', 2 );
+
+/**
+ * "Free delivery from" amount, read from the Nova Poshta shipping method settings,
+ * so the theme never shows a number that differs from what checkout charges.
+ *
+ * @return float 0 when there is no free-delivery threshold.
+ */
+function tysha_free_shipping_from() {
+	static $amount = null;
+	if ( null !== $amount ) {
+		return $amount;
+	}
+	$amount = 0.0;
+	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return $amount;
+	}
+	foreach ( WC_Shipping_Zones::get_zones() as $zone ) {
+		foreach ( $zone['shipping_methods'] as $method ) {
+			if ( 'uack_nova_poshta' !== $method->id || 'yes' !== $method->enabled ) {
+				continue;
+			}
+			$value = (float) $method->get_option( 'free_from', 0 );
+			if ( $value > 0 ) {
+				$amount = $amount > 0 ? min( $amount, $value ) : $value;
+			}
+		}
+	}
+	return $amount;
+}
+
+/**
+ * Amount as "1 200 ₴" in the store's number format.
+ *
+ * @param float $amount Amount.
+ * @return string
+ */
+function tysha_money( $amount ) {
+	$symbol = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '₴';
+	return number_format_i18n( $amount ) . ' ' . $symbol;
+}
