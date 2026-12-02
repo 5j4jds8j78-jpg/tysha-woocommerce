@@ -1,5 +1,7 @@
 # Tysha — WooCommerce demo shop with a custom block theme and a Nova Poshta / WayForPay plugin
 
+**▶ Чат-бот цього магазину в Telegram: [@TyshaTeaDemoBot](https://t.me/TyshaTeaDemoBot)** — консультує за каталогом «Тиші» ([код бота](https://github.com/5j4jds8j78-jpg/tysha-telegram-bot)).
+
 > **Demo project.** "Тиша" is a fictional loose-leaf tea shop made for a portfolio.
 > Nothing is sold, payments run in WayForPay **test mode**, and the Nova Poshta picker uses a
 > built-in sample directory unless you add your own API key.
